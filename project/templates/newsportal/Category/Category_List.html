@@ -1,0 +1,53 @@
+{% extends "default.html" %}
+
+{% block title%}
+Categorys
+{% endblock title%}
+
+{% block Main%}
+
+<h1 class="Text-Align-Center">Authors</h1>
+
+<div class="newsportal-Wrap">
+    <Table>
+        <thead>
+            <tr>
+                <th>Category</th>
+                {% comment %} <th>Rating</th> {% endcomment %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for c in category %}
+            <tr>
+                <td><a href="http://127.0.0.1:8000/main/categorys/{{c.id}}" class="category-details-button">{{ c.name }}</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </Table>
+</div>
+<div class="newsportal-NextPagesLinks-Wrap">
+    {% comment %} Previouse {% endcomment %}
+    {% if page_obj.has_previous %}
+       <a href="?page=1">1</a>
+
+       {% comment %} First if not current {% endcomment %}
+       {% if page_obj.previous_page_number != 1 %}
+           <a href="?page={{ page_obj.previous_page_number }}">{{ page_obj.previous_page_number }}</a>
+       {% endif %} 
+   {% endif %}
+
+   {% comment %} Current {% endcomment %}
+   <p>{{ page_obj.number }}</p>
+
+    {% comment %} Next {% endcomment %}
+   {% if page_obj.has_next %}
+       <a href="?page={{ page_obj.next_page_number }}">{{ page_obj.next_page_number }}</a>
+
+       {% comment %} Last if not current {% endcomment %}
+       {% if paginator.num_pages != page_obj.next_page_number %}
+           <a href="?page={{ page_obj.paginator.num_pages }}">{{ page_obj.paginator.num_pages }}</a>
+       {% endif %}
+   {% endif %}
+</div>
+
+{% endblock Main%}

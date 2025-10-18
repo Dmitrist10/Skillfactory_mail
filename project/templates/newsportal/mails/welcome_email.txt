@@ -1,0 +1,4 @@
+Welcome, {{ user.username }}!
+
+Thank you for registering on our news portal.
+We are excited to have you with us.

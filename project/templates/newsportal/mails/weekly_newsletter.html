@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weekly Newsletter</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+            margin: 0;
+            padding: 0;
+            background-color: #f8f9fa;
+            color: #212529;
+        }
+        .container {
+            max-width: 600px;
+            margin: 40px auto;
+            background-color: #ffffff;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        }
+        .header {
+            background-color: #007bff;
+            color: #ffffff;
+            padding: 20px;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 24px;
+            font-weight: 600;
+        }
+        .content {
+            padding: 30px;
+            line-height: 1.6;
+        }
+        .content h2 {
+            color: #007bff;
+            font-size: 20px;
+            margin-top: 0;
+        }
+        .content p {
+            margin-bottom: 20px;
+        }
+        .article-list {
+            list-style: none;
+            padding: 0;
+        }
+        .article-list li {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #dee2e6;
+        }
+        .article-list li:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        .article-list a {
+            text-decoration: none;
+            color: #007bff;
+            font-weight: 500;
+        }
+        .footer {
+            background-color: #f8f9fa;
+            color: #6c757d;
+            padding: 20px;
+            text-align: center;
+            font-size: 14px;
+        }
+        .footer p {
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Your Weekly Digest</h1>
+        </div>
+        <div class="content">
+            <h2>Hi {{ user.username }},</h2>
+            <p>Here are the top articles from the past week based on your interests:</p>
+            <ul class="article-list">
+                {% for article in articles %}
+                    <li>
+                        <a href="http://{{ site.domain }}{{ article.get_absolute_url }}">{{ article.title }}</a>
+                        {% comment %} <a href="http://127.0.0.1:8000/{{ article.get_absolute_url }}">{{ article.title }}</a> {% endcomment %}
+                        <p>{{ article.content|truncatewords:20 }}</p>
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+        <div class="footer">
+            <p>You are receiving this email because you are subscribed to our weekly newsletter.</p>
+            <p>&copy; {% now "Y" %} NewsPortal. All rights reserved.</p>
+        </div>
+    </div>
+</body>
+</html>

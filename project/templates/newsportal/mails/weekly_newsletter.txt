@@ -1,0 +1,7 @@
+Hello, {{ user.username }}!
+
+Here are the new articles from last week in your subscribed categories:
+
+{% for article in articles %}
+- {{ article.title }}: http://{{ site.domain }}{{ article.get_absolute_url }}
+{% endfor %}

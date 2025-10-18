@@ -1,0 +1,28 @@
+{% extends "default.html" %}
+
+{% block title%}
+Category Info
+{% endblock title%}
+
+{% block Main%}
+
+ <h1 class="Text-Align-Center">
+    {{category.name}}
+ </h1>
+
+<div class="Category-Details-Wrap">
+    {% if user.is_authenticated %}
+    <form action="{% url 'Category_ChangeSubscriptionStatus' category.pk %}" method="post">
+        {% csrf_token %}
+        <button type="submit">
+            {% if is_subscribed %}
+                Unsubscribe
+                {% else %}
+                Subscribe
+                {% endif %}
+            </button>
+        </form>
+        {% endif %}
+    </div>
+        
+{% endblock Main%}
